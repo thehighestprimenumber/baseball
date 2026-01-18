@@ -1,0 +1,82 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Netgym Baseball API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "responses": {
+          "200": { "description": "Health check" }
+        }
+      }
+    },
+    "/api/players": {
+      "get": {
+        "parameters": [
+          { "name": "orderBy", "in": "query", "schema": { "type": "string", "enum": ["hits", "homeRun"] } },
+          { "name": "direction", "in": "query", "schema": { "type": "string", "enum": ["asc", "desc"] } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 200 } }
+        ],
+        "responses": {
+          "200": { "description": "Paginated list of players" }
+        }
+      }
+    },
+    "/api/players/{id}": {
+      "get": {
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Player detail" },
+          "404": { "description": "Not found" }
+        }
+      },
+      "put": {
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "204": { "description": "Updated" },
+          "400": { "description": "Invalid body" },
+          "404": { "description": "Not found" }
+        }
+      }
+    },
+    "/api/players/{id}/user-description": {
+      "put": {
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "204": { "description": "Updated user description" },
+          "400": { "description": "Invalid body" }
+        }
+      },
+      "delete": {
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "204": { "description": "Cleared user description" }
+        }
+      }
+    }
+    ,
+    "/api/players/{id}/reset": {
+      "post": {
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "204": { "description": "Reset user stats to system stats (keeps user description)" },
+          "404": { "description": "Not found" }
+        }
+      }
+    }
+  }
+}
+

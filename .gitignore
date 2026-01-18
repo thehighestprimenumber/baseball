@@ -1,0 +1,42 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+build/
+coverage/
+.turbo/
+.vite/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# TypeScript
+*.tsbuildinfo
+
+# Docker / Compose
+**/.docker/
+
+# Local DB volumes (if you ever bind-mount instead of named volumes)
+pgdata/
+
+node_modules
+
+packages/shared/src/index.js

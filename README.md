@@ -28,7 +28,16 @@ docker compose up --build
 ### What you can do
 - **Sort** players by Hits or HR
 - **Click** a player to see details
-  - View **User** and **LLM** descriptions (User is shown by default when present)
-- **Edit stats** (updates Postgres; LLM description will regenerate automatically when stats change)
-- **Edit user description** (free-text; always preserved as “latest user version”)
+  - Description behavior:
+    - If you have a **user description**, it’s shown by default.
+    - If you **don’t**, the **LLM description** is shown by default.
+- **Edit** player data in the drawer:
+  - Click **Edit** to enable editing
+  - Change any fields (player name, hits/HR, and any JSON stats)
+  - **Save** or **Cancel**
+- **Reset** stats back to the system (seeded JSON) values while keeping your user description
+
+### Docs
+- **DB ERD**: `docs/db-erd.mmd`
+- **Sequence diagram**: `docs/sequence.mmd`
 

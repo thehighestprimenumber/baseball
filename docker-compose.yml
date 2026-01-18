@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: netgym
+      POSTGRES_PASSWORD: netgym
+      POSTGRES_DB: netgym
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netgym -d netgym"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build:
+      context: ./apps/api
+    environment:
+      PORT: "4000"
+      DATABASE_URL: postgresql://netgym:netgym@postgres:5432/netgym
+      BASEBALL_DATA_URL: ${BASEBALL_DATA_URL:-https://resource-hub-production.s3.us-west-2.amazonaws.com/uploads/62/baseball_data.json}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      GITHUB_MODELS_MODEL: ${GITHUB_MODELS_MODEL:-meta/meta-llama-3.1-8b-instruct}
+      CORS_ORIGIN: http://localhost:3000
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./apps/api:/app
+      - ./packages:/packages
+      - api_node_modules:/app/node_modules
+    command: sh -c "npm install && npm run db:setup && npm run dev:docker"
+
+  web:
+    build:
+      context: ./apps/web
+    environment:
+      VITE_API_BASE_URL: http://localhost:4000
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    volumes:
+      - ./apps/web:/app
+      - ./packages:/packages
+      - web_node_modules:/app/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 3000"
+
+volumes:
+  pgdata:
+  api_node_modules:
+  web_node_modules:
+

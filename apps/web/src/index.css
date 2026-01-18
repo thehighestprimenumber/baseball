@@ -1,0 +1,10 @@
+/* Minimal reset: let Chakra UI handle layout + theming */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}

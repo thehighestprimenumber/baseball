@@ -1,0 +1,24 @@
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Web as Web (React)
+  participant API as API (Express)
+  participant DB as Postgres
+  participant LLM as GitHub Models
+
+  Note over Web,API: Anonymous user identity via X-Client-Id header (localStorage)
+
+  rect rgb(245,245,245)
+  Note over Web,LLM: Get player detail (LLM generated on-demand)
+  Web->>API: GET /api/players/:id\nX-Client-Id: <uuid>
+  API->>DB: SELECT system record (user_id IS NULL) for :id
+  API->>DB: SELECT user record (user_id = X-Client-Id) for :id
+  alt system.description is NULL
+    API->>LLM: chat/completions (prompt from player stats)
+    LLM-->>API: generated description
+    API->>DB: UPDATE system row description
+  end
+  API-->>Web: 200 JSON (effective fields + llm/user descriptions)
+  end
+```
+

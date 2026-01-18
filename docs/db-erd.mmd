@@ -1,0 +1,15 @@
+erDiagram
+  players {
+    UUID id PK
+    TEXT player_id "stable player identifier (used by API routes)"
+    TEXT user_id "NULL=system row, non-NULL=user row (scoped by X-Client-Id)"
+    TEXT player_name
+    TEXT position "NULL"
+    TEXT description "NULL (LLM only in system row; user text in user row)"
+    INT hits "NULL"
+    INT home_run "NULL"
+    JSONB stats
+    TIMESTAMPTZ created_at
+    TIMESTAMPTZ updated_at
+  }
+
