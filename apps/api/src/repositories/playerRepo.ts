@@ -136,6 +136,8 @@ export class PlayerRepo {
            stats = s.stats
        FROM players s
        WHERE u.player_id = $1
+         AND u.user_id = $2
+         AND s.player_id = $1
          AND s.user_id IS NULL`,
       [args.playerId, args.userId],
     )
